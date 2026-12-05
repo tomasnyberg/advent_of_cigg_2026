@@ -1,10 +1,9 @@
 let lines = filter (l => l != "") words "\n" read_file("in");
 let grid = map (line => map (c => c == "#" ? 1:0) filter (l => l != "") words "" line) lines;
 
-print(grid);
 let n = len(grid);
 
-let result = 0;
+let part_one = 0;
 for i in [0..n] {
   for j in [0..n] {
     for d in [1..n] {
@@ -12,10 +11,67 @@ for i in [0..n] {
         continue;
       }
       if grid[i][j] and grid[i+d][j] and grid[i][j+d] and grid[i+d][j+d] {
-        result += 1;
+        part_one += 1;
       }
     }
   }
 }
-print(result);
+print(part_one);
+
+let part_two = 0;
+for ii in [0..n] {
+  for jj in [0..n] {
+    if grid[ii][jj] {
+      for x in [0..n] {
+        for y in [1..n] {
+          let i = ii;
+          let j = jj;
+          if i+x >= n or j+y >= n or !grid[i+x][j+y] {
+            continue;
+          }
+          i+=x;
+          j+=y;
+          if i+y >=n or j - x < 0 or !grid[i+y][j-x] {
+            continue;
+          }
+          i+=y;
+          j-=x;
+          if i-x<0 or j-y<0 or !grid[i-x][j-y] {
+            continue;
+          }
+          // print("found");
+          // print("i " + ii + " j " + jj + " x " + x + " y " + y);
+          // print(jj);
+          part_two+=1;
+        }
+      }
+    }
+  }
+}
+print(part_two);
+// 0123456
+//0.......
+//1....#..
+//2......#
+//3...#...
+//4.....#.
+//5.......
+//6.......
+
+// (1, 4) -> (2, 6) -> (4, 5) -> (3, 3)
+//           (1, 2) -> (2, -1)-> (-1,-2) 
+//            x  y      y, -x     -x -y
+
+// 0123456
+//0....#..
+//1.......
+//2#......
+//3.......
+//4......#
+//5.......
+//6..#....
+
+// (0, 4) -> (4, 6) -> (6, 2) -> (2, 0)
+//           (4, 2) -> (2,-4) -> (-4,-2)
+//            x  y      y,-x,     -x, -y
 
