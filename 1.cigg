@@ -12,4 +12,7 @@ let new_nums = [];
 for k in counts {
   new_nums :: [counts[k], k];
 }
-print(prod(map (x => x[1]) (sort new_nums)[len(new_nums)-3..len(new_nums)]));
+
+let sorted = sort new_nums;
+print(prod(map (x => x[1]) (sorted)[len(new_nums)-3..len(new_nums)]));
+print(prod(map (x => x[1]) (sorted)[0..3]));
