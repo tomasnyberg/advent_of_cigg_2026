@@ -1,0 +1,15 @@
+let nums = map int filter (l => l != "") words "\n" read_file("in");
+
+
+let counts = {};
+for x in nums {
+  if !(x in counts) {
+    counts[x] = 0;
+  }
+  counts[x] += 1;
+}
+let new_nums = [];
+for k in counts {
+  new_nums :: [counts[k], k];
+}
+print(prod(map (x => x[1]) (sort new_nums)[len(new_nums)-3..len(new_nums)]));
