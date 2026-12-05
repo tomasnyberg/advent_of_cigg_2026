@@ -1,0 +1,14 @@
+let programs = filter (l => l != "") words "\n" read_file("in");
+
+let points = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5};
+
+for program in programs {
+  let pos = 0;
+  let result = 0;
+  for c in program {
+    let new_pos = points[c];
+    result += new_pos > pos ? new_pos - pos : 6-pos+new_pos;
+    pos = new_pos;
+  }
+  print(result);
+}
