@@ -1,14 +1,32 @@
 let programs = filter (l => l != "") words "\n" read_file("in");
 
 let points = {'r': 0, 'o': 1, 'y': 2, 'g': 3, 'b': 4, 'v': 5};
+let new_programs = map (program => map (c => points[c]) filter (c => c != "") words "" program) programs;
 
-for program in programs {
+
+for program in new_programs {
   let pos = 0;
-  let result = 0;
-  for c in program {
-    let new_pos = points[c];
-    result += new_pos > pos ? new_pos - pos : 6-pos+new_pos;
+  let part_one = 0;
+  let counts = {};
+  for new_pos in program {
+    if !(new_pos in counts) {
+      counts[new_pos] = 0;
+    }
+    counts[new_pos]+=1;
+    part_one += new_pos > pos ? new_pos - pos : 6-pos+new_pos;
     pos = new_pos;
   }
-  print(result);
+  pos = 0;
+  let part_two = 0;
+  for new_pos in [0, 5, 4, 3, 2, 1] {
+    if !(new_pos in counts) {
+      continue;
+    }
+    part_two += new_pos > pos ? new_pos - pos : 6-pos+new_pos;
+    part_two += 6 * (counts[new_pos] - 1);
+    pos = new_pos;
+  }
+  print(counts);
+  print(part_one);
+  print(part_two);
 }
