@@ -1,0 +1,21 @@
+let lines = filter (l => l != "") words "\n" read_file("in");
+let grid = map (line => map (c => c == "#" ? 1:0) filter (l => l != "") words "" line) lines;
+
+print(grid);
+let n = len(grid);
+
+let result = 0;
+for i in [0..n] {
+  for j in [0..n] {
+    for d in [1..n] {
+      if i+d >= n or j+d>=n {
+        continue;
+      }
+      if grid[i][j] and grid[i+d][j] and grid[i][j+d] and grid[i+d][j+d] {
+        result += 1;
+      }
+    }
+  }
+}
+print(result);
+
