@@ -41,30 +41,38 @@ fn action_button(button, num) {
   return num*10 + int(button[1]);
 }
 
-let visited = {};
-let q = [[0, 0]];
-while q {
-  let new_q = [];
-  for tup in q {
-    let num = tup[0];
-    let depth = tup[1];
-    if num in visited {
-      continue;
+fn safe_action_button(button, num) {
+  let result = action_button(button, num);
+  return result > 9999 ? num : result;
+}
+
+fn find_all(max_depth) {
+  let visited = {};
+  let q = [[0, 0]];
+  while q {
+    let new_q = [];
+    for tup in q {
+      let num = tup[0];
+      let depth = tup[1];
+      if num in visited {
+        continue;
+      }
+      if depth > max_depth {
+        continue;
+      }
+      visited[num] = 1;
+      for button in buttons {
+        new_q :: [safe_action_button(button, num) ,depth+1];
+      }
     }
-    if depth >= 4 {
-      continue;
-    }
-    visited[num] = 1;
-    for button in buttons {
-      new_q :: [action_button(button, num) ,depth+1];
-    }
+    q = new_q;
   }
-  q = new_q;
+  let result = 0;
+  for k in visited {
+    result += k;
+  }
+  return result;
 }
-print(visited);
-let part_one = 0;
-for k in visited {
-  part_one += k;
-}
-print(part_one);
+print(find_all(3));
+print(find_all(10000));
 
