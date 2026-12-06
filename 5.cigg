@@ -1,0 +1,70 @@
+let buttons = filter (l => l != "") words read_file("in");
+
+
+fn to_oct(num) {
+  if num == 0 {
+    return 0;
+  }
+  let result = "";
+  while num > 0 {
+    result += "" + num%8;
+    num /_= 8;
+  }
+  return int(reverse result);
+}
+
+fn transform_digits(button, num) {
+  let from = button[1];
+  let to = button[4];
+  let stringed = "" + num;
+  let letters = filter (l => l != "") words "" stringed;
+  let converted = map (c => c == from ? to:c) letters;
+  return int(join "" converted);
+}
+
+fn action_button(button, num) {
+  if "oct" in button {
+    return to_oct(num);
+  }
+  if "bksp" in button {
+    return num/_10;
+  }
+  if "->" in button {
+    return transform_digits(button, num);
+  }
+  if "/" in button {
+    return num /_ int(button[2]);
+  }
+  if "*" in button {
+    return num * int(button[2]);
+  }
+  return num*10 + int(button[1]);
+}
+
+let visited = {};
+let q = [[0, 0]];
+while q {
+  let new_q = [];
+  for tup in q {
+    let num = tup[0];
+    let depth = tup[1];
+    if num in visited {
+      continue;
+    }
+    if depth >= 4 {
+      continue;
+    }
+    visited[num] = 1;
+    for button in buttons {
+      new_q :: [action_button(button, num) ,depth+1];
+    }
+  }
+  q = new_q;
+}
+print(visited);
+let part_one = 0;
+for k in visited {
+  part_one += k;
+}
+print(part_one);
+
