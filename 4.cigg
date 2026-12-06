@@ -1,7 +1,6 @@
 let barcodes = filter (l => l != "") words "\n" read_file("in");
 
-let result = 0;
-for barcode in barcodes {
+fn solve(barcode) {
   let n = len(barcode);
   for length in 1..n+1 {
     let bad = 0;
@@ -21,13 +20,17 @@ for barcode in barcodes {
       }
     }
     if !bad {
-      print(barcode);
-      print(printer);
-      print(length);
-      print("");
-      result += length;
-      break;
+      return length;
     }
   }
+  return "big problem no good";
 }
-print(result);
+
+let part_one = 0;
+let long_barcode = "";
+for barcode in barcodes {
+  part_one += solve(barcode);
+  long_barcode += barcode;
+}
+print(part_one);
+print(solve(long_barcode));
