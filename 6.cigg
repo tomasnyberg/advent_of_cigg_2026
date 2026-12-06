@@ -18,26 +18,90 @@ for line in lines {
   }
 }
 
-let q = [];
-for k in adj {
-  if len(adj[k]) <= 3 {
-    q :: k;
+fn part_one() {
+  let q = deque([]);
+  for k in adj {
+    if len(adj[k]) <= 3 {
+      q :: k;
+    }
+  }
+  let last = 0;
+  let visited = {};
+  while q {
+    for i in 0..len(q) {
+      let x = pop_left(q);
+      if x in visited {
+        continue;
+      }
+      last = x;
+      visited[x] = 1;
+      for nbr in adj[x] {
+        q :: nbr;
+      }
+    }
+  }
+  return last;
+}
+
+fn distance(a, b) {
+  let q = deque([a]);
+  let visited = {};
+  let dist = 0;
+  while q {
+    for i in 0..len(q) {
+      let x = pop_left(q);
+      if x == b {
+        return dist;
+      }
+      if x in visited {
+        continue;
+      }
+      visited[x] = 1;
+      for nbr in adj[x] {
+        q :: nbr;
+      }
+    }
+    dist += 1;
+  }
+  return "uuh that shouldn't happen";
+}
+
+fn points_at_distance(x, y, distance) {
+  let points = {};
+  for xdist in 0..distance+1 {
+    let ydist = distance - xdist;
+    points[[x+xdist, y+ydist]] = 1;
+    points[[x-xdist, y+ydist]] = 1;
+    points[[x+xdist, y-ydist]] = 1;
+    points[[x-xdist, y-ydist]] = 1;
+  }
+  return points;
+}
+
+print(part_one());
+let distances = [];
+for start in [1, 2, 3] {
+  distances :: distance(start, 2026);
+}
+let distance_points = [];
+let coords = [[47, 30], [29, 59], [56, 35]];
+for i in 0..len(coords) {
+  distance_points :: points_at_distance(coords[i][0], coords[i][1], distances[i]);
+}
+let counts = {};
+for k in distance_points[0] {
+  counts[k] = 0;
+  for dict in distance_points {
+    counts[k] += (k in dict) ? 1:0;
   }
 }
 
-let visited = {};
-while q {
-  let new_q = [];
-  for x in q {
-    if x in visited {
-      continue;
-    }
-    print(x);
-    visited[x] = 1;
-    for nbr in adj[x] {
-      new_q :: nbr;
-    }
+let candidates = [];
+for k in counts {
+  if counts[k] == 3 {
+    print(k);
+    candidates :: k;
   }
-  q = new_q;
 }
+print(distances);
 
