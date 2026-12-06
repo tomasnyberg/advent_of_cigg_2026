@@ -1,0 +1,33 @@
+let barcodes = filter (l => l != "") words "\n" read_file("in");
+
+let result = 0;
+for barcode in barcodes {
+  let n = len(barcode);
+  for length in 1..n+1 {
+    let bad = 0;
+    let printer = ['']*length;
+    for i in 0..n {
+      if barcode[i] == "?" {
+        continue;
+      }
+
+      if printer[i%length] == '' {
+        printer[i%length] = barcode[i];
+      }
+
+      if printer[i%length] != barcode[i] {
+        bad = 1;
+        break;
+      }
+    }
+    if !bad {
+      print(barcode);
+      print(printer);
+      print(length);
+      print("");
+      result += length;
+      break;
+    }
+  }
+}
+print(result);
