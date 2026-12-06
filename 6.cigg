@@ -1,0 +1,43 @@
+let lines = filter (l => l != "") words "\n" read_file("in");
+
+let adj = {};
+
+for line in lines {
+  let dash_split = words "-" line;
+  let fr = int(dash_split[0]);
+  let tos = map int words "," dash_split[1];
+  if !(fr in adj) {
+    adj[fr] = [];
+  }
+  for to in tos {
+    if !(to in adj) {
+      adj[to] = [];
+    }
+    adj[fr] :: to;
+    adj[to] :: fr;
+  }
+}
+
+let q = [];
+for k in adj {
+  if len(adj[k]) <= 3 {
+    q :: k;
+  }
+}
+
+let visited = {};
+while q {
+  let new_q = [];
+  for x in q {
+    if x in visited {
+      continue;
+    }
+    print(x);
+    visited[x] = 1;
+    for nbr in adj[x] {
+      new_q :: nbr;
+    }
+  }
+  q = new_q;
+}
+
