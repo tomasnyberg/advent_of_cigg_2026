@@ -1,0 +1,106 @@
+let lines = filter (l => l != "") words "\n" read_file("in");
+
+// When a point becomes known, we need to visit every line that involves that node
+
+let known_locations = {};
+let adj = {};
+let dq = deque([]);
+let debug = 0;
+
+fn print_debug(value) {
+  if debug {
+    print(value);
+  }
+}
+
+fn add_to_known(node, location) {
+  dq :: node;
+  known_locations[node] = location;
+}
+
+fn parse_num(num) {
+  let mult = num[0] == "-" ? -1:1;
+  let number = int(num[1..len(num)]);
+  return number * mult;
+}
+
+fn evaluate_from(from_line) {
+  let split = words from_line;
+  let last = split[-1];
+  let node = split[0];
+  if !(last in known_locations) {
+    return;
+  }
+  let nums = map parse_num words "," split[2];
+  let last_coords = known_locations[last];
+  add_to_known(node, [last_coords[0] + nums[0], last_coords[1] + nums[1]]);
+}
+
+fn evaluate_between(between_line) {
+  let split = words between_line;
+  let node = split[0];
+  let first = split[-1];
+  let second = split[-3];
+  if !(first in known_locations and second in known_locations) {
+    return;
+  }
+  let first_c = known_locations[first];
+  let second_c = known_locations[second];
+  // What if it's not divisible by 2 ??? ? ? 
+  add_to_known(node, map (c => c /_ 2) [first_c[0] + second_c[0], first_c[1] + second_c[1]]);
+}
+
+fn evaluate(line) {
+  if "from" in line {
+    print_debug("evaluting from for: " + line);
+    return evaluate_from(line);
+  }
+  if "between" in line {
+    print_debug("evaluting between for: " + line);
+    return evaluate_between(line);
+  }
+  print("what the fuck"  + line);
+}
+
+for i in 0..len(lines) {
+  let line = lines[i];
+  let split = words line;
+  let node = split[0];
+  if "at" in line {
+    known_locations[node] = map int words "," split[-1];
+    dq :: node;
+  }
+  if "from" in line {
+    let last_node = split[-1];
+    if !(last_node in adj) {
+      adj[last_node] = [];
+    }
+    adj[last_node] :: i;
+  }
+  if "between" in line {
+    let first = split[-1];
+    let second = split[-3];
+    if !(first in adj) {
+      adj[first] = [];
+    }
+    if !(second in adj) {
+      adj[second] = [];
+    }
+    adj[first] :: i;
+    adj[second] :: i;
+  }
+}
+
+while dq {
+  let node = pop_left(dq);
+  if !(node in adj) {
+    adj[node] = [];
+  }
+  for nbr in adj[node] {
+    evaluate(lines[nbr]);
+  }
+}
+
+print(known_locations);
+print(known_locations["SHOVEL"]);
+
