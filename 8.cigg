@@ -1,0 +1,14 @@
+let lines = filter (l => l != "") words "\n" read_file("in");
+let start = int((words lines[1])[-1]);
+let length = int((words lines[2])[-1]);
+let password = (words lines[0])[-1];
+let N = 0;
+
+while len(password) < start + length {
+  password += reverse password[N..N+N+1];
+  N+=1;
+}
+
+print(password[start-1..start-1+length]);
+
+
